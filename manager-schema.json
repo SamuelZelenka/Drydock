@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "summary": {"type":"string","description":"Concrete finding, source, and recommended next step."},
+    "recommendations": {
+      "type":"array","maxItems":3,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "properties":{
+          "existing":{"type":"integer","description":"Existing Backlog number, or 0 for a new task."},
+          "after":{"type":"integer","description":"Position of a prerequisite in this recommendations array, starting at 1. Use 0 for independent work. Never use a ticket number."},
+          "title":{"type":"string","description":"Short task title, up to 95 characters."},
+          "owner":{"type":"string","description":"Exact employee name."},
+          "description":{"type":"string","description":"At least 160 characters covering the gap, scope, constraints, and repeatable Acceptance checks."}
+        },
+        "required":["existing","after","title","owner","description"]
+      }
+    },
+    "noWorkReason":{"type":"string","description":"Only if no work is justified, explain why. Otherwise leave empty."}
+  },
+  "required":["summary","recommendations","noWorkReason"]
+}

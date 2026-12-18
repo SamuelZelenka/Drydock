@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@openai/codex": "0.177.4",
+    "three": "^0.180.0"
+  }
+}

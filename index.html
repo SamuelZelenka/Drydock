@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/mark.svg"><title>Drydock · Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#b5f2ce"/><path fill="#142b30" d="M7 21h23l-5 7H12zm10-15v13H7zm3 4v9h8z"/></svg>Drydock</div>
+<nav id="views"><button data-page="floor">Office</button><button data-page="boards" id="jump">Boards</button><button data-page="sprints">Sprints</button><button data-page="inbox">Attention <b id="qc"></b></button><button data-page="commands">Commands</button><button data-page="activity">Activity</button></nav>
+<div class="spacer"></div><span id="connect">Connecting</span><button id="guide" title="Setup" aria-label="Studio setup">?</button></header>
+<main><div class="bar pageTitle"><div><small id="eyebrow">STUDIO 01</small><h1 id="pageTitle">Studio floor</h1></div><div class="spacer"></div><button id="planSprint">Plan sprint</button><button id="ask">Ask team</button><button id="newTicket" class="primary">＋ New task</button></div>
+<div id="goal" hidden></div><div class="bar filters"><nav id="departments"></nav><div class="spacer"></div><button id="pauseDept" hidden></button><span id="pickup"></span></div>
+<section id="floor" class="page">
+<div class="room"><canvas id="scene" aria-label="Interactive three-dimensional office"></canvas><div id="seats"></div>
+<div class="mapbar"><span id="mapTitle">STUDIO 01</span><span class="spacer"></span><button id="motion">Pause scene</button><button id="bubbles" aria-pressed="true" title="Toggle public progress bubbles">Bubbles</button><button id="wall">Board ↗</button><button id="floatOffice">Pop out ↗</button></div>
+<section id="liveChat" aria-label="Team chat">
+<div class="chatHeader"><button id="chatToggle" aria-controls="chatBody" aria-expanded="false">Team chat</button>
+<button id="clearChat" hidden>Clear chat</button></div>
+<div id="chatBody" hidden>
+<div id="publicLog" role="log" aria-label="Public team messages"></div>
+<form id="publicForm">
+<label><select id="publicIntent" aria-label="Team chat action"><option value="chat">Chat</option><option value="ticket">Backlog</option><option value="work">Assign work</option></select>
+<select id="publicTo" aria-label="Recipient"></select></label>
+<div id="chatProject" hidden></div>
+<small id="chatHint">Public · /ticket for Backlog · /work for Todo</small>
+<div><input id="publicText" aria-label="Team message" placeholder="Send a message…" maxlength="500" required autocomplete="off"><button class="primary">Send</button></div>
+</form></div></section>
+<div id="sceneHint" hidden></div>
+<div class="tools"><button id="cameraMode" title="Switch drag mode. Right-drag or Shift-drag to rotate and tilt. Scroll to zoom." aria-pressed="false">Pan</button><button id="rotL" aria-label="Rotate left">↶</button><button id="rotR" aria-label="Rotate right">↷</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">＋</button><button id="homeView" aria-label="Reset camera">Reset</button></div>
+<div class="mapfoot"><span id="stats"></span> <span id="time"></span></div></div>
+<div class="panel people"><div class="line"><h2>People <span id="hc"></span></h2><div class="spacer"></div><button id="hire">＋ Hire</button></div><div id="roster"></div><div id="summary"></div></div></section>
+<section class="page panel" id="boards" hidden><div id="scrum"></div></section>
+<section class="page" id="inbox" hidden><div id="attentionStats"></div><div class="attentionLayout"><div><div id="attentionHeading" class="line"></div><div id="questions"></div></div><div id="deskPulse" class="panel"></div></div></section>
+<section class="page" id="sprints" hidden></section><section class="page panel" id="commands" hidden></section><section class="page panel" id="activity" hidden><h2>Studio activity</h2><div id="feed"></div></section>
+<section class="panel" id="coord"></section>
+</main>
+<div id="shade" hidden></div><aside id="drawer" hidden><div class="line"><button id="closeDesk">← Studio</button><div class="spacer"></div><button id="editDesk">Department &amp; role</button><button id="deskTask">＋ Task</button></div><div id="detail"></div></aside>
+<dialog id="modal"></dialog><div role="status" id="notice"></div>
+<script src="/chat-audience.js"></script><script src="/review.js"></script><script src="/board.js"></script><script src="/attention.js"></script><script src="/studio.js"></script><script src="/sprints.js"></script><script src="/commands.js"></script><script src="/office.js"></script><script type="module" src="/floor.js"></script></body></html>
